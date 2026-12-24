@@ -1,5 +1,5 @@
-## Nostradatamus
-# Author: Hamza Faheem Jehangir
+# Nostradatamus
+## Author: Hamza Faheem Jehangir
 
 DataSieve is an intelligent dataset auditing and readiness engine built with Rust. 
 Its goal is to help users understand, evaluate, and improve the quality of their datasets before using them for analysis, visualization, or machine learning. 
