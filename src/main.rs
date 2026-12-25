@@ -1,23 +1,35 @@
-fn main() {
-let file_path = String::from("datasets/sample.csv");
-let dataset_name: &str = "sample_dataset";
+use std::collections::{HashMap, HashSet};
+use std::error::Error;
+use std::fs;
 
-inspect_header(&file_path, dataset_name);
-println!("Still own file path: {}", file_path);
+fn main() -> Result<(), Box<dyn Error>>{
+let path = "datasets/NBA-Data-2010-2024-main/play_off_totals_2010_2024.csv";
+let contents = fs::read_to_string(path)?;
 
-let mut column_name = String::from("  User_ID  ");
-clean_column_name(&mut column_name);
-println!("Cleaned column name: '{}'", column_name);
+let lines: Vec<&str> = contents.lines().collect();
+if lines.is_empty() {
+println!("Dataset is empty.");
+return Ok(());}
 
-let raw_label = String::from("income");
-let moved_label = raw_label;
-println!("Moved label: {}", moved_label);
-}
+let header = lines[0];
+let data_rows = &lines[1..];
 
-fn inspect_header(file_path: &str, dataset_name: &str) {println!("Inspecting '{}' at path '{}'", dataset_name, file_path);}
+println!("Header = {}", header);
+println!("Total data rows = {}", data_rows.len());
 
-fn clean_column_name(column_name: &mut String) {
-let trimmed = column_name.trim().to_lowercase();
-column_name.clear();
-column_name.push_str(&trimmed);
+let mut seen_rows: HashSet<&str> = HashSet::new();
+let mut duplicate_count = 0;
+
+let mut city_counts: HashMap<&str, usize> = HashMap::new();
+
+for row in data_rows {
+if !seen_rows.insert(row) {duplicate_count += 1;}
+
+let fields: Vec<&str> = row.split(',').collect();
+if let Some(city) = fields.get(3) {*city_counts.entry(city).or_insert(0) += 1;}}
+
+println!("Unique rows = {}", seen_rows.len());
+println!("Duplicate rows = {}", duplicate_count);
+println!("City frequencies = {:?}", city_counts);
+Ok(())
 }
