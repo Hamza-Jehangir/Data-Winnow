@@ -1,4 +1,4 @@
-mod ingestion;
+use data_winnow::ingestion;
 use std::error::Error;
 
 fn main() -> Result<(), Box<dyn Error>> {
