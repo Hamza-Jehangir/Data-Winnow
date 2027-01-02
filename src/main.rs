@@ -3,6 +3,7 @@ use data_winnow::data_quality;
 use data_winnow::ingestion;
 use data_winnow::profiling;
 use std::error::Error;
+use data_winnow::ml_readiness;
 
 fn main() -> Result<(), Box<dyn Error>> {
 let old_path = "datasets/NBA-Data-2010-2024-main/regular_season_totals_2010_2024.csv";
@@ -44,4 +45,9 @@ println!("  {:20} | mean: {:>8.2} -> {:>8.2} ({:+7.2}) | std: {:>6.2} -> {:>6.2}
 
 println!("\nQuality Report for v2: {} duplicate rows, {} findings",new_quality.duplicate_row_count,new_quality.findings.len());
 
+let ml_report = ml_readiness::assess_ml_readiness(&new_profile, Some("WL"));
+
+println!("\n*~*~*~ ML Readiness Report (Target: WL) ~*~*~*");
+println!("Total ML findings: {}", ml_report.findings.len());
+for finding in &ml_report.findings {println!("  [{:?}] {:24} | {:<18} | {}",finding.severity, finding.check, finding.column, finding.message);}
 Ok(())}
